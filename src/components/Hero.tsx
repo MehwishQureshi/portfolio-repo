@@ -34,7 +34,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6"
+              className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 font-display tracking-wider"
             >
               I'm <span className="gradient-text">Mehwish</span>
             </motion.h1>
@@ -43,7 +43,7 @@ const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="text-xl md:text-2xl text-primary font-medium mb-6"
+              className="text-xl md:text-2xl text-primary font-medium mb-6 font-mono tracking-wide"
             >
               Software Engineering Intern | MERN Stack Developer | AI/ML Enthusiast
             </motion.p>
