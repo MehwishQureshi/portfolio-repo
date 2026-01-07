@@ -36,7 +36,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between">
           <motion.a
             href="#home"
-            className="text-xl font-bold gradient-text"
+            className="text-xl font-bold gradient-text font-display tracking-widest"
             whileHover={{ scale: 1.05 }}
           >
             MEHWISH
