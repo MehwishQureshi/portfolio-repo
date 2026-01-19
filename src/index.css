@@ -4,51 +4,52 @@
 
 @layer base {
   :root {
-    --background: 220 40% 8%;
-    --foreground: 180 100% 95%;
+    --background: 220 40% 6%;
+    --foreground: 180 100% 97%;
 
-    --card: 220 35% 12%;
-    --card-foreground: 180 100% 95%;
+    --card: 220 35% 10%;
+    --card-foreground: 180 100% 97%;
 
-    --popover: 220 35% 12%;
-    --popover-foreground: 180 100% 95%;
+    --popover: 220 35% 10%;
+    --popover-foreground: 180 100% 97%;
 
-    --primary: 175 85% 55%;
+    --primary: 185 100% 65%;
     --primary-foreground: 220 40% 8%;
 
-    --secondary: 220 35% 16%;
-    --secondary-foreground: 180 100% 95%;
+    --secondary: 220 35% 14%;
+    --secondary-foreground: 180 100% 97%;
 
-    --muted: 220 30% 20%;
-    --muted-foreground: 180 30% 70%;
+    --muted: 220 30% 18%;
+    --muted-foreground: 180 30% 75%;
 
-    --accent: 175 85% 55%;
+    --accent: 185 100% 65%;
     --accent-foreground: 220 40% 8%;
 
     --destructive: 0 84% 60%;
-    --destructive-foreground: 180 100% 95%;
+    --destructive-foreground: 180 100% 97%;
 
-    --border: 200 40% 25%;
-    --input: 200 40% 25%;
-    --ring: 175 85% 55%;
+    --border: 200 40% 22%;
+    --input: 200 40% 22%;
+    --ring: 185 100% 65%;
 
     --radius: 0.75rem;
 
-    /* Custom colors - lighter teal/cyan, cyberpunk feel */
-    --cyan: 185 100% 60%;
-    --teal: 170 80% 55%;
-    --purple: 280 100% 70%;
-    --blue: 210 100% 65%;
+    /* Custom colors - enhanced cyberpunk feel */
+    --cyan: 185 100% 65%;
+    --teal: 170 85% 60%;
+    --purple: 280 100% 75%;
+    --blue: 210 100% 70%;
+    --pink: 330 100% 70%;
     
-    /* Gradients - more vibrant teal-cyan */
-    --gradient-primary: linear-gradient(135deg, hsl(185 100% 60%) 0%, hsl(170 80% 55%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(210 100% 65%) 0%, hsl(280 100% 70%) 100%);
-    --gradient-glow: linear-gradient(135deg, hsl(185 100% 60% / 0.25) 0%, hsl(170 80% 55% / 0.15) 100%);
+    /* Gradients - more vibrant and dynamic */
+    --gradient-primary: linear-gradient(135deg, hsl(185 100% 65%) 0%, hsl(170 85% 60%) 50%, hsl(280 100% 75%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(210 100% 70%) 0%, hsl(280 100% 75%) 100%);
+    --gradient-glow: linear-gradient(135deg, hsl(185 100% 65% / 0.3) 0%, hsl(170 85% 60% / 0.2) 100%);
     
-    /* Shadows - lighter glow */
-    --shadow-glow: 0 0 50px hsl(185 100% 60% / 0.35);
-    --shadow-glow-sm: 0 0 25px hsl(185 100% 60% / 0.25);
-    --shadow-card: 0 4px 30px hsl(210 100% 10% / 0.4);
+    /* Shadows - enhanced glow */
+    --shadow-glow: 0 0 60px hsl(185 100% 65% / 0.4);
+    --shadow-glow-sm: 0 0 30px hsl(185 100% 65% / 0.3);
+    --shadow-card: 0 8px 40px hsl(210 100% 8% / 0.5);
   }
 
   .dark {
@@ -70,10 +71,32 @@
     @apply bg-background text-foreground antialiased;
     font-family: 'Rajdhani', sans-serif;
     background: 
-      radial-gradient(ellipse at 20% 0%, hsl(210 100% 20% / 0.4) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 100%, hsl(185 100% 20% / 0.3) 0%, transparent 50%),
-      radial-gradient(ellipse at 50% 50%, hsl(220 40% 6%) 0%, hsl(220 40% 8%) 100%);
+      radial-gradient(ellipse at 20% 0%, hsl(210 100% 25% / 0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, hsl(185 100% 25% / 0.25) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, hsl(220 40% 4%) 0%, hsl(220 40% 6%) 100%);
     background-attachment: fixed;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        hsl(185 100% 60% / 0.03) 2px,
+        hsl(185 100% 60% / 0.03) 4px
+      );
+    pointer-events: none;
+    z-index: 1;
+    animation: scan-line 8s linear infinite;
   }
 }
 
@@ -155,9 +178,70 @@
     animation: pulse-glow 2s ease-in-out infinite;
   }
 
+  .animate-pulse-glow-cyber {
+    animation: pulse-glow-cyber 3s ease-in-out infinite;
+  }
+
   .animate-gradient {
     background-size: 200% 200%;
     animation: gradient-shift 8s ease infinite;
+  }
+
+  .animate-glitch {
+    animation: glitch 0.3s infinite;
+  }
+
+  .cyber-border {
+    position: relative;
+  }
+
+  .cyber-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid hsl(185 100% 60% / 0.3);
+    border-radius: inherit;
+    box-shadow: 
+      inset 0 0 10px hsl(185 100% 60% / 0.2),
+      0 0 20px hsl(185 100% 60% / 0.1);
+  }
+
+  .cyber-border::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 1px solid hsl(185 100% 60% / 0.1);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .cyber-border:hover::after {
+    opacity: 1;
+  }
+
+  /* Hero button shimmer effect */
+  [class*="hero"].group::before,
+  a[class*="hero"].group::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transition: left 0.5s;
+    pointer-events: none;
+  }
+
+  [class*="hero"].group:hover::before,
+  a[class*="hero"].group:hover::before {
+    left: 100%;
   }
 }
 
@@ -188,6 +272,57 @@
   }
   100% {
     background-position: 0% 50%;
+  }
+}
+
+@keyframes grid-move {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+
+@keyframes glitch {
+  0%, 100% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    transform: translate(-2px, -2px);
+  }
+  60% {
+    transform: translate(2px, 2px);
+  }
+  80% {
+    transform: translate(2px, -2px);
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes pulse-glow-cyber {
+  0%, 100% {
+    box-shadow: 
+      0 0 20px hsl(185 100% 60% / 0.3),
+      0 0 40px hsl(185 100% 60% / 0.2),
+      0 0 60px hsl(185 100% 60% / 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 30px hsl(185 100% 60% / 0.5),
+      0 0 60px hsl(185 100% 60% / 0.3),
+      0 0 90px hsl(185 100% 60% / 0.2);
   }
 }
 

@@ -1,50 +1,68 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { Trophy, Award, Users, Medal } from 'lucide-react';
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
+import { Trophy, Award, Medal } from "lucide-react";
 
 const achievements = [
   {
     icon: Trophy,
-    title: 'Baker Hughes Hackathon 2025',
-    description: 'Runner-up with GreenPulse energy monitoring platform',
-    type: 'Competition',
+    title: "Baker Hughes Virtual Hackathon 2025",
+    description:
+      "Runners-Up among 120+ teams nationwide. Led the development of GreenPulse, a real-time energy intelligence platform with live dashboards, anomaly detection, gamified leaderboards, and blockchain-enabled transparent energy transactions for sustainable energy usage.",
+    type: "Hackathon",
+    image: "../assets/team-phoenix.jpg",
   },
   {
     icon: Award,
-    title: 'Codemania Coding Contest',
-    description: 'Winner at Sphinx 2024 technical fest',
-    type: 'Competition',
+    title: "Codemane Coding Contest, Sphinx 2023",
+    description:
+      "Secured 1st place at the Sphinx 2024 Technical Fest, winning the Codemane Coding Contest by demonstrating strong problem-solving skills, algorithmic thinking, and coding efficiency under time constraints.",
+    type: "Coding Competition",
   },
+
   {
-    icon: Users,
-    title: 'Code to Career Club Lead',
-    description: 'Leading Placement & Training Cell initiatives',
-    type: 'Leadership',
+    icon: Award,
+    title: "Problem Solving",
+    description:
+      "700+ LeetCode problems solved | LeetCoding Challenge Winner (Jan, Jul, Aug 2024) | 3★ GFG (Max 1702) | Rank 347 (Weekly 159).",
+    type: "Programming",
   },
+
   {
-    icon: Users,
-    title: 'CS Club Joint Secretary',
-    description: 'Technical & Media roles for Computer Science Club',
-    type: 'Leadership',
+    icon: Award,
+    title: "Abacus & Mental Arithmetic Competitions",
+    description:
+      "Achieved THIRD place at the 11th National Level Abacus Competition and FIRST place at the 9th Rajasthan State Level Abacus & Mental Arithmetic Competition (Issued by Ideal Play Abacus Pvt Ltd, Jan 2017).",
+    type: "Mental Arithmetic",
   },
+
+  {
+    icon: Award,
+    title: "International Abacus Distinction",
+    description:
+      "DISTINCTION holder in the International Standard Abacus Mental Arithmetic Proficiency Examination.",
+    type: "Mental Arithmetic",
+  },
+
   {
     icon: Medal,
-    title: 'MST Volleyball Champion',
-    description: 'Gold medalist (2024), Silver medalist (2025)',
-    type: 'Sports',
+    title: "Malaviya Sports Tournament (MST) – Volleyball",
+    description:
+      "Gold Medalist (2024) and Silver Medalist (2025) in Volleyball at the Malaviya Sports Tournament (MST), demonstrating teamwork, consistency, and competitive sportsmanship.",
+    type: "Sports",
   },
+
   {
-    icon: Award,
-    title: 'Contest Designer',
-    description: 'Designing coding contests for C2C Club (Sep 2024 – Aug 2025)',
-    type: 'Leadership',
+    icon: Medal,
+    title: "Desportivos (LNMIIT) – Volleyball",
+    description: "Secured Silver Medal in Volleyball at Desportivos, LNMIIT.",
+    type: "Sports",
   },
 ];
 
 const Achievements = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
     <section className="py-24 relative bg-secondary/30" ref={ref}>
@@ -55,12 +73,12 @@ const Achievements = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="text-primary font-medium mb-4 block">Recognition</span>
-          <h2 className="section-heading">
-            Achievements & <span className="gradient-text">Leadership</span>
-          </h2>
+          <span className="text-primary font-medium mb-4 block">
+            Recognition
+          </span>
+          <h2 className="section-heading">Achievements</h2>
           <p className="section-subheading mx-auto">
-            Driving impact through competitions, leadership, and community
+            Recognition through competitions and sports excellence
           </p>
         </motion.div>
 

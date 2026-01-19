@@ -21,7 +21,7 @@ const Footer = () => {
           {/* Social Links */}
           <div className="flex items-center gap-4">
             <motion.a
-              href="https://github.com"
+              href="https://github.com/MehwishQureshi"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.1 }}
@@ -31,7 +31,7 @@ const Footer = () => {
               <Github size={18} />
             </motion.a>
             <motion.a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/mehwish-qureshi-2a5a37293/"
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.1 }}
@@ -51,9 +51,9 @@ const Footer = () => {
           </div>
 
           {/* Made With Love */}
-          <p className="text-sm text-muted-foreground flex items-center gap-1">
+          {/* <p className="text-sm text-muted-foreground flex items-center gap-1">
             Made with <Heart size={14} className="text-primary" /> and React
-          </p>
+          </p> */}
         </div>
       </div>
     </footer>

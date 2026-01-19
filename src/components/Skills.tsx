@@ -58,20 +58,41 @@ const Skills = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.1 * index }}
-              className="glass-card p-6 rounded-xl hover:border-primary/50 transition-all duration-300 group"
+              className="glass-card p-6 rounded-xl hover:border-primary/50 transition-all duration-300 group relative cyber-border overflow-hidden"
+              whileHover={{
+                boxShadow: "0 0 30px hsl(185 100% 60% / 0.3)",
+              }}
             >
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
+              {/* Animated corner accents */}
+              <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-primary/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+              <div className="flex items-center gap-3 mb-6 relative z-10">
+                <motion.div
+                  className="p-3 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors relative"
+                  whileHover={{
+                    boxShadow: "0 0 20px hsl(185 100% 60% / 0.5)",
+                  }}
+                >
                   <category.icon className="text-primary" size={24} />
-                </div>
+                </motion.div>
                 <h3 className="font-semibold text-lg">{category.title}</h3>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 relative z-10">
                 {category.skills.map((skill) => (
-                  <span key={skill} className="skill-badge">
+                  <motion.span
+                    key={skill}
+                    className="skill-badge relative"
+                    whileHover={{
+                      scale: 1.05,
+                      boxShadow: "0 0 15px hsl(185 100% 60% / 0.4)",
+                    }}
+                  >
                     {skill}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             </motion.div>
@@ -93,9 +114,17 @@ const Skills = () => {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={isInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ duration: 0.3, delay: 0.6 + index * 0.05 }}
-                className="px-6 py-3 rounded-full bg-gradient-to-r from-primary/10 to-teal/10 border border-primary/20 font-medium hover:border-primary/50 transition-all duration-300 cursor-default"
+                className="px-6 py-3 rounded-full bg-gradient-to-r from-primary/10 to-teal/10 border border-primary/20 font-medium hover:border-primary/50 transition-all duration-300 cursor-default relative group"
+                whileHover={{
+                  boxShadow: "0 0 20px hsl(185 100% 60% / 0.4)",
+                  scale: 1.05,
+                }}
               >
-                {skill}
+                <span className="relative z-10">{skill}</span>
+                <motion.div
+                  className="absolute inset-0 rounded-full bg-gradient-to-r from-primary/20 to-teal/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  initial={false}
+                />
               </motion.span>
             ))}
           </div>
