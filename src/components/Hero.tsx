@@ -61,7 +61,8 @@ const Hero = () => {
             >
               <TypingAnimation
                 texts={[
-                  "Intern Analyst at Wells Fargo",
+                  "Upcoming TPA @ Wells Fargo",
+                  "Ex-Tech Intern @ Wells Fargo",
                   "MERN Stack Developer",
                   "AI/ML Enthusiast",
                 ]}
@@ -74,7 +75,7 @@ const Hero = () => {
               transition={{ delay: 0.5 }}
               className="text-muted-foreground text-lg mb-8 max-w-xl leading-relaxed"
             >
-              Final-year Computer Science undergraduate at{" "}
+              Computer Science grad from{" "}
               <span className="text-foreground font-medium">MNIT Jaipur</span>{" "}
               with a strong foundation in{" "}
               <span className="text-primary">Software Development</span> and{" "}
@@ -91,7 +92,7 @@ const Hero = () => {
             >
               <Button variant="hero" size="lg" className="group" asChild>
                 <a
-                  href="https://drive.google.com/file/d/1u-aEm84jZPpgBK4gLCV09uguXQKoh3qI/view?usp=sharing"
+                  href="https://drive.google.com/file/d/1bAgOz3t3t4rVASzoEz8Y3lnNAqUereca/view?usp=sharing"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

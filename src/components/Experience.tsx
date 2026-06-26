@@ -4,6 +4,19 @@ import { useRef } from "react";
 import { Calendar, MapPin, Users } from "lucide-react";
 
 const experiences = [
+
+  {
+    company: "Wells Fargo",
+    role: "Technology Program Intern",
+    period: "Jan 2026 – June 2026",
+    location: "Bengaluru, India",
+    type: "Internship",
+    highlights: [
+      "Built an MCP based solution leveraging Spring AI, to enable natural language driven API discovery & execution shifting from manual static browsing to automated workflow, reducing developer onboarding from days to hours.",
+      "Contributed to the core development scrum, gaining deep exposure to Agile practices and enterprise pipeline including working on API migration tasks, shifting from a monolithic to microservices architecture.",
+      "Implemented automation workflows with BDD-driven test scenarios, and handling UI testing via Selenium alongside executing full end-to-end regression testing during critical release cycles for various microservices."
+    ],
+  },
   {
     company: "Wells Fargo",
     role: "Software Engineering Intern",

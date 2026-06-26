@@ -79,8 +79,8 @@ const About = () => {
                   <span className="text-foreground font-semibold">
                     Mehwish Qureshi
                   </span>
-                  , a final-year B.Tech student in Computer Science & Engineering
-                  at{" "}
+                  , B.Tech graduate in Computer Science & Engineering from
+                {" "}
                   <span className="text-primary">
                     Malaviya National Institute of Technology (MNIT), Jaipur
                   </span>

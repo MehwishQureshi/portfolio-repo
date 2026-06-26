@@ -1,36 +1,81 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { Code2, Database, Wrench, Brain } from 'lucide-react';
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
+import { Code2, Database, Wrench, Brain } from "lucide-react";
 
 const skillCategories = [
   {
-    title: 'Core CS',
+    title: "Core Computer Science",
     icon: Brain,
-    skills: ['Data Structures', 'Algorithms', 'OOPS', 'DBMS', 'Operating Systems', 'Computer Networks'],
+    skills: [
+      "Data Structures",
+      "Algorithms",
+      "OOPS",
+      "DBMS",
+      "Operating Systems",
+      "Computer Networks",
+    ],
   },
   {
-    title: 'Languages',
+    title: "Programming Languages",
     icon: Code2,
-    skills: ['C/C++', 'Python', 'JavaScript', 'TypeScript', 'SQL'],
+    skills: ["Java", "C/C++", "Python", "JavaScript", "TypeScript", "SQL"],
   },
   {
-    title: 'Development',
+    title: "Development & AI",
     icon: Database,
-    skills: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'FastAPI', 'Streamlit', 'HTML/CSS', 'Bootstrap', 'Tailwind'],
+    skills: [
+      "Spring Framework",
+      "Spring Boot",
+      "Spring AI",
+      "MCP",
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "FastAPI",
+      "REST APIs",
+      "BDD",
+      "MongoDB",
+      "PostgreSQL",
+      "HTML/CSS",
+      "Tailwind CSS",
+      "Bootstrap",
+      "Streamlit",
+    ],
   },
+
   {
-    title: 'Tools & Libraries',
+    title: "Tools & Technologies",
     icon: Wrench,
-    skills: ['Git', 'GitHub', 'VS Code', 'Postman', 'PostgreSQL', 'NumPy', 'Pandas', 'OpenCV', 'Scikit-learn'],
+    skills: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "IntelliJ IDEA",
+      "Postman",
+      "Selenium",
+      "Splunk",
+      "CI/CD",
+      "NumPy",
+      "Pandas",
+      "OpenCV",
+      "Scikit-learn",
+    ],
   },
 ];
 
-const softSkills = ['Communication', 'Leadership', 'Time Management', 'Public Speaking', 'Problem Solving', 'Team Collaboration'];
+const softSkills = [
+  "Communication",
+  "Leadership",
+  "Time Management",
+  "Public Speaking",
+  "Problem Solving",
+  "Team Collaboration",
+];
 
 const Skills = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
     <section id="skills" className="py-24 relative bg-secondary/30" ref={ref}>

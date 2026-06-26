@@ -160,7 +160,7 @@ const Contact = () => {
               className="w-full sm:w-auto"
               asChild
             >
-              <a href="/MehwishQureshi_Resume.pdf" download>
+              <a href="/MehwishQureshi_ResumeUpdated.pdf" download>
                 Download Resume
               </a>
             </Button>
